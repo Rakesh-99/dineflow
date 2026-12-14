@@ -7,6 +7,7 @@ import { toast } from "sonner";
 const URL = import.meta.env.VITE_BACKEND_AUTH_API_URL;
 import {Eye, Loader} from 'lucide-react'
 import { FcGoogle } from "react-icons/fc";
+import {  GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../../firebase/firebase.config";
 import { useDispatch } from "react-redux";
 import { setCurrentUser } from "../../redux/features/currentUser.slice";
