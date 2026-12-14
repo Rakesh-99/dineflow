@@ -47,7 +47,6 @@ const UserRestaurantMenu = ({ data }) => {
         <div className="flex items-center gap-5 mt-10">
           <li className="text-xs list-none">All</li>
           {categoryName?.map((data, idx) => {
-            const { categoryName } = data.category;
 
             return (
               <div key={idx} className="">

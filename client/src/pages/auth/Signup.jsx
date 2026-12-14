@@ -8,8 +8,6 @@ import {toast} from 'sonner';
 const URL = import.meta.env.VITE_BACKEND_AUTH_API_URL;
 import axios from 'axios';
 import {FcGoogle } from 'react-icons/fc'
-import {FaGithub} from 'react-icons/fa';
-import { GithubAuthProvider, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../../firebase/firebase.config";
 import {Eye} from 'lucide-react'
 import { useDispatch, useSelector } from "react-redux";

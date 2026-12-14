@@ -67,7 +67,7 @@ const Profile = () => {
   const { theme } = useSelector((state) => state.themeSlice);
   const isDark = theme === "dark";
   const fileRef = useRef(null);
-  const [isPasswordLoading, setIsPasswordLoading] = useState(false);
+  const [isPasswordLoading] = useState(false);
   const [accountDeletionPassword, setAccountDeletionPassword] = useState("");
 
   const handleFile = (e) => {

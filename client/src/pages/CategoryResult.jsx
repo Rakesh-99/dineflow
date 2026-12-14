@@ -14,16 +14,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
 const CategoryResult = () => {
-  const { sampleRestaurants, userCityBasedRestaurants } = useSelector(
-    (state) => state.currentOwnerRestaurants,
-  );
+
 
   const { theme } = useSelector((state) => state.themeSlice);
   const isDark = theme === "dark";
 
-  const { categoryname, categoryid } = useParams();
+  const { categoryname } = useParams();
 
   const items = [
     { label: "Low to High", value: "lowToHigh" },

@@ -1,5 +1,4 @@
 import CategorySlider from "@/components/CategorySlider"
-import FoodAndLocation from "@/components/FoodAndLocation"
 import HeroContents from "@/components/HeroContents"
 import RestaurantNotFound from "@/components/RestaurantNotFound"
 import UserRestaurant from "@/components/UserRestaurants"
