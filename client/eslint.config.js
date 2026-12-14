@@ -25,4 +25,14 @@ export default defineConfig([
       ],
     },
   },
+  {
+    files: [
+      'src/components/ui/badge.jsx',
+      'src/components/ui/button.jsx',
+      'src/components/ui/tabs.jsx',
+    ],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])
