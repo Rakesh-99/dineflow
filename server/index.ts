@@ -17,7 +17,7 @@ import categoryRoutes from "./routes/category/category.routes.js";
 app.use(cookieParser());
 app.use(
   cors({
-    origin: ["http://localhost:5173", "https://dineflow-99.vercel.app"],
+    origin: ["http://localhost:5173", "https://dineflow-99.vercel.app", "https://dineflow.amplify.app"],
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   }),
