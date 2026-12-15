@@ -3,7 +3,6 @@ import ErrorHandler from "../utils/ErrorHandler.ts";
 import userModel from "../models/user.model.js";
 import expressAsyncHandler from "express-async-handler";
 import bcrypt from "bcrypt";
-import JWT from "jsonwebtoken";
 
 // get current user :
 export const getCurrentUser = asyncErrorHandler(async (req, res, next) => {
@@ -89,8 +88,8 @@ export const updateUserPassword = expressAsyncHandler(
       return next(new ErrorHandler(401, "Current password is incorrect!"));
     }
 
-    const genSalt = await bcrypt.genSalt(10);
-    const hashNewPass = await bcrypt.hash(newPassword);
+    const salt = await bcrypt.genSalt(10);
+    const hashNewPass = await bcrypt.hash(newPassword, salt);
 
     await userModel.findOneAndUpdate(
       { _id: paramsId },

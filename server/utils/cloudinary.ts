@@ -2,7 +2,7 @@ import {v2 as cloudinary} from 'cloudinary';
 import dotenv from 'dotenv' ;
 dotenv.config();
 import fs from 'fs';
-import type {cloudinaryConfigsType} from '../types/ShopType.js';
+import type {cloudinaryConfigsType} from '../types/cloudinaryTypes.ts';
 
 
 

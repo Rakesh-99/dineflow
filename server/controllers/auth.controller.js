@@ -26,7 +26,7 @@ export const registerUser = asyncHandler( async(req , res, next) => {
     const hashedPassword = await bcrypt.hash(password, salt);
 
     const genOTP = crypto.randomInt(100000, 1000000).toString();
-    const otp = await sendOTP(email, genOTP);
+    await sendOTP(email, genOTP);
     const hashedOTP = crypto.createHash("sha256").update(genOTP).digest("hex");
 
 
@@ -106,8 +106,9 @@ export const loginUser = asyncHandler(async(req , res, next)=> {
 
     await generateToken(user._id, res);
 
-    const userPlainObj = user.toObject() ;
-    const {password,otpExpiration,  ...userExcludingPass} = userPlainObj;
+    const userExcludingPass = user.toObject();
+    delete userExcludingPass.password;
+    delete userExcludingPass.otpExpiration;
 
     return res.status(200).json({
         success : true,
@@ -117,7 +118,7 @@ export const loginUser = asyncHandler(async(req , res, next)=> {
 })
 
 // logout user :
-export const logoutUser = asyncHandler(async(req , res, next)=> {
+export const logoutUser = asyncHandler(async(req , res)=> {
     res.clearCookie('token');
 
     return res.status(200).json({
@@ -128,7 +129,7 @@ export const logoutUser = asyncHandler(async(req , res, next)=> {
 
 
 // google login :
-export const googleSignIn = asyncHandler(async(req, res, next)=> {
+export const googleSignIn = asyncHandler(async(req, res)=> {
 
     const {fullname , email , role, contact, photoURL} = req.body ;
 
