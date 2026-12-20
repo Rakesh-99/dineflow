@@ -23,7 +23,10 @@ const Contact = lazy(()=> import("@/pages/Contact"));
 // Restaurant owner routes :
 const RestaurantMenu = lazy(() => import("@/pages/RestaurantMenu"));
 const Settings = lazy(() => import("@/pages/Settings"));
+const CustomerOrder = lazy(()=> import("@/pages/CustomerOrders"))
 const Dashboard = lazy(() => import("@/components/Dashboard"));
+const OwnerRestaurant = lazy(() => import("@/pages/OwnerRestaurant"));
+const CustomerListings = lazy(() => import("@/pages/CustomerLIstings"));
 const OwnerRestaurantDetails = lazy(
   () => import("@/pages/OwnerRestaurantDetails"),
 );
@@ -101,6 +104,16 @@ const routers = createBrowserRouter([
         ),
       },
       {
+        path: "restaurants",
+        element: (
+          <Suspense fallback={<>Loading ..</>}>
+            <RestaurantOwnerRoutes>
+              <OwnerRestaurant />
+            </RestaurantOwnerRoutes>
+          </Suspense>
+        ),
+      },
+      {
         path: `restaurantinfo/:restaurantname/:id`,
         element: (
           <Suspense fallback={<>Loading ..</>}>
@@ -126,6 +139,36 @@ const routers = createBrowserRouter([
           <Suspense fallback={<>Loading ..</>}>
             <RestaurantOwnerRoutes>
               <Settings />
+            </RestaurantOwnerRoutes>
+          </Suspense>
+        ),
+      },
+      {
+        path: "customer-orders",
+        element: (
+          <Suspense fallback={<>Loading ..</>}>
+            <RestaurantOwnerRoutes>
+              <CustomerOrder />
+            </RestaurantOwnerRoutes>
+          </Suspense>
+        ),
+      },
+      {
+        path: "customers",
+        element: (
+          <Suspense fallback={<>Loading ..</>}>
+            <RestaurantOwnerRoutes>
+              <CustomerListings />
+            </RestaurantOwnerRoutes>
+          </Suspense>
+        ),
+      },
+      {
+        path: "customer-order",
+        element: (
+          <Suspense fallback={<>Loading ..</>}>
+            <RestaurantOwnerRoutes>
+              <CustomerOrder />
             </RestaurantOwnerRoutes>
           </Suspense>
         ),
