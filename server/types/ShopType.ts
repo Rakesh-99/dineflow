@@ -13,7 +13,7 @@ export type updateShopDataType = {
   shopContact: string;
   image: {
     url: string;
-    resource_type: "image" | "video" | "raw";
+    resource_type: "image" | "video" | "raw" | "auto";
     public_id: string;
   };
 };

@@ -1,5 +1,4 @@
 import type {Response,Request,NextFunction} from "express"
-import type {Multer} from 'multer';
 import expressAsyncHandler from "express-async-handler";
 import ErrorHandler from "../utils/ErrorHandler.ts";
 import shopModel from "../models/shop.model.js";
@@ -123,17 +122,22 @@ export const updateShop = expressAsyncHandler(async(req : Request, res : Respons
     const { shopName , address1, address2, street, city, state, description, status, costForTwo, budgetFriendly,shopContact} = req.body ;
 
     const userId : string = req.userId;
-    const {shopId} : {shopId : string} = req.params;
+    const {shopId}  = req.params;
 
-    if(!mongoose.Types.ObjectId.isValid(shopId)){
+    if(!shopId) {
+      return next(new ErrorHandler(400, "Missing shopId"))
+    }
+    if(!mongoose.Types.ObjectId.isValid(shopId as string)){
         return next(new ErrorHandler(400, 'Invalid Shop id!'))
     }
     const file = req.file;
-    let cloudinaryImgURL : cloudinaryImageType | null = null;
+
+    let cloudinaryImgURL : cloudinaryImageType | null | undefined ;
 
     if(file) {
-        cloudinaryImgURL = await uploadOnCloudinary(file.path);
+        cloudinaryImgURL  = await uploadOnCloudinary(file.path);
     }
+
     const user = await userModel.findById(userId);
 
     if(!user) {
@@ -165,10 +169,10 @@ export const updateShop = expressAsyncHandler(async(req : Request, res : Respons
 
     if (status) updatedData.status = status;
 
-    if (file && cloudinaryImgURL) {
-        updatedData.image = {
+    if (cloudinaryImgURL) {
+        updatedData.image  = {
             url: cloudinaryImgURL.url,
-            resource_type: cloudinaryImgURL.resource_type,
+            resource_type: cloudinaryImgURL.resource_type ,
             public_id: cloudinaryImgURL.public_id
         };
     }
@@ -193,7 +197,7 @@ export const updateShop = expressAsyncHandler(async(req : Request, res : Respons
 export const getOwnerRestaurantByID = expressAsyncHandler(async(req : Request, res : Response, next : NextFunction) :Promise<void> => {
     const {shopId} = req.params;
 
-    if(!mongoose.Types.ObjectId.isValid(shopId)){
+    if(!mongoose.Types.ObjectId.isValid(shopId as string )){
         return next(new ErrorHandler(401, 'Invalid shop Id!'))
     };
     const userId = req.userId;
@@ -216,7 +220,7 @@ export const deleteRestaurant = expressAsyncHandler(async(req : Request, res : R
     const userId : string = req.userId;
     const {shopId} = req.params;
 
-    if(!mongoose.Types.ObjectId.isValid(shopId)){
+    if(!mongoose.Types.ObjectId.isValid(shopId as string )){
         return next(new ErrorHandler(401, 'Invalid shop id!'));
     };
 
@@ -225,12 +229,12 @@ export const deleteRestaurant = expressAsyncHandler(async(req : Request, res : R
         return next(new ErrorHandler(404, "Restaurant not found!"));
     }
     // deleting restaurant image from cloudinry :
-    await deleteAssestFromCloudinary([restaurant.image.public_id]);
+    await deleteAssestFromCloudinary([restaurant?.image?.public_id as string ]);
 
     const items = await itemModel.find({_id : {$in: restaurant.item}})
 
     // deleting menu item images :
-    const getItemImagePublicIDs = items.map((item)=> item.image.public_id);
+    const getItemImagePublicIDs = items.map((item)=> item?.image?.public_id as string);
     await deleteAssestFromCloudinary(getItemImagePublicIDs);
 
     const itemIDs = items.map((item)=> item._id);
@@ -238,7 +242,7 @@ export const deleteRestaurant = expressAsyncHandler(async(req : Request, res : R
     // deleteing items that are associated with restaurant :
     await itemModel.deleteMany({_id : {$in: itemIDs}});
 
-    return res.status(200).json({
+    res.status(200).json({
         success : true,
         message : "Restaurant and it's menu items have been deleted",
         deletedRestaurant : restaurant
