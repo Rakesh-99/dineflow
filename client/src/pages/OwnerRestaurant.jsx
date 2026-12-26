@@ -23,10 +23,10 @@ const OwnerRestaurant = () => {
   const [loading, setLoading] = useState(false);
   const { userAddress } = useSelector((state) => state.currentuserSlice);
 
-  
+
   const [restaurantData, setRestaurantData] = useState({
     shopName: "",
-    shopContact : "", 
+    shopContact : "",
     costForTwo: "",
     budgetFriendly: true,
     city: userAddress?.city,
@@ -94,7 +94,7 @@ const budgetTabHandler = (e) => {
 };
 
   const formSubmitHandler = (restaurantData) => {
-   
+
 
     const { shopName, city, address1,address2,street,  state, description, status, image, costForTwo, budgetFriendly, shopContact } = restaurantData;
 
@@ -148,14 +148,14 @@ const budgetTabHandler = (e) => {
     <>
       <div className="w-full flex flex-col">
         {/* header :  */}
-        <div className=" flex justify-around gap-7 mt-3 flex-col-reverse items-center lg:flex-row">
+        <div className=" flex justify-around gap-7 mt-10 flex-col-reverse items-center lg:flex-row">
           {/* search bar :  */}
           <div className="relative flex  items-center ">
             <BsSearch className="absolute left-3" size={15} color="gray" />
             <Input className={`lg:w-80 w-60 py-4 rounded outline-none px-10 placeholder:text-xs placeholder:font-medium ${theme === "dark" ? "border-zinc-600" : "border-zinc-100"}`} placeholder="Search Restaurants by name" />
           </div>
 
-
+          {/* Add restaurant functionalities :  Form for creating new restaurant :  */}
           <Sheet>
             <SheetTrigger asChild>
               <Button className={`bg-customOrange text-white gap-1  rounded flex  items-center text-[10px] font-semibold  cursor-pointer`}>
@@ -333,7 +333,6 @@ const budgetTabHandler = (e) => {
               </SheetFooter>
             </SheetContent>
           </Sheet>
-
         </div>
 
         {/* main content :  */}
