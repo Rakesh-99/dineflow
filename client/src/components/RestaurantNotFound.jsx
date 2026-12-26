@@ -31,6 +31,9 @@ const RestaurantNotFound = () => {
   const dummyResHandler = (data) => {
     setLoadDummyRes(data);
   };
+  const {city, address2}  = useSelector(state => state.currentuserSlice.userAddress);
+  console.log("The d=====>", address2);
+
 
   const showAllRes = async () => {
     try {
@@ -67,8 +70,8 @@ const RestaurantNotFound = () => {
           <h1 className="text-3xl font-bold text-customOrange">
             We're not there yet!
           </h1>
-          <p className="mt-2 text-muted-foreground max-w-sm">
-            Sorry, our services are currently unavailable at this location. We
+          <p className="mt-2 text-muted-foreground max-w-xl">
+            Sorry, our services are currently unavailable at this ( <span className="text-customOrange font-semibold text-sm">{address2}</span>  )   location. We
             hope to serve you in the future.
           </p>
 
