@@ -31,8 +31,7 @@ const RestaurantNotFound = () => {
   const dummyResHandler = (data) => {
     setLoadDummyRes(data);
   };
-  const {city, address2}  = useSelector(state => state.currentuserSlice.userAddress);
-  console.log("The d=====>", address2);
+  const { address2}  = useSelector(state => state.currentuserSlice.userAddress);
 
 
   const showAllRes = async () => {
